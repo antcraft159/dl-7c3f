@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 검색엔진에 안 나오게 한다. robots.txt 로 막으면 이 태그를 못 읽으니 쓰지 않는다 -->
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>MEGILLAH</title>
+<meta name="description" content="말씀을 치고 외우는 암송 앱 메길라 내려받기">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="MEGILLAH">
+<meta property="og:description" content="말씀을 치고 외우는 암송 앱, 메길라">
+<meta property="og:image" content="https://antcraft159.github.io/dl-7c3f/logo.png">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Gowun+Batang&family=Noto+Sans+KR:wght@400;600&family=Noto+Serif+Hebrew:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 로고의 먹회색 · 두루마리 흰색 · 금색 */
+    --bg: #f3f2ef;
+    --glow: #eee0c4;
+    --text: #25252c;
+    --muted: #6f6e78;
+    --line: #dfdcd5;
+    --brand: #34343e;
+    --brand-deep: #23232b;
+    --gold: #f0c778;
+    --gold-deep: #9a6410;
+    --warn: #b93a2c;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(520px 420px at 50% 38%, var(--glow), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  main { position: relative; z-index: 1; width: 100%; max-width: 560px; padding: 72px 16px; text-align: center; }
+
+  /* 위에서부터 차례로 떠오른다 */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .18s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .42s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .logo {
+    width: 132px; height: 132px; border-radius: 30px; margin: 0 auto; overflow: hidden; background: var(--brand);
+    box-shadow:
+      0 1px 2px rgba(35, 35, 43, .12),
+      0 14px 34px -10px rgba(52, 52, 62, .45),
+      0 30px 60px -24px rgba(196, 142, 52, .55);
+  }
+
+  /* PNG 가장자리의 흰 테두리를 잘라낸다 */
+  .logo img { display: block; width: 100%; height: 100%; transform: scale(1.07); }
+
+  h1 {
+    margin: 26px 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 3.4rem;
+    line-height: 1.05;
+    letter-spacing: .1em;
+    padding-left: .1em; /* 마지막 글자 뒤 자간만큼 밀어 가운데를 맞춘다 */
+    color: var(--brand);
+  }
+  .tagline {
+    margin: 10px 0 0;
+    font-family: "Gowun Batang", serif;
+    font-size: 1.08rem;
+    color: var(--muted);
+    letter-spacing: .12em;
+  }
+
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 30px auto 34px; width: 180px; }
+  .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-deep)); }
+  .ornament::after { transform: scaleX(-1); }
+  .ornament span { width: 6px; height: 6px; transform: rotate(45deg); background: var(--gold-deep); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-width: 280px; max-width: 100%;
+    padding: 18px 34px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #474753 0%, var(--brand) 55%, var(--brand-deep) 100%);
+    color: var(--gold);
+    font-size: 1.12rem; font-weight: 600; letter-spacing: .02em; text-decoration: none;
+    box-shadow:
+      inset 0 1px 0 rgba(224, 169, 78, .25),
+      0 10px 24px -8px rgba(52, 52, 62, .6);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgba(224, 169, 78, .3),
+      0 16px 30px -10px rgba(52, 52, 62, .65);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
+  .btn[aria-disabled="true"] { opacity: .6; pointer-events: none; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+
+  .meta {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin: 20px 0 0; padding: 0; list-style: none;
+    min-height: 30px;
+    font-size: .84rem; color: var(--muted);
+  }
+  .meta li { padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .7); }
+  .meta li.ver { color: var(--brand); border-color: var(--gold-deep); font-weight: 600; }
+  .meta .plain { border: 0; background: none; }
+
+  /* 받을 수 있는 운영체제 — 흐린 한 줄 */
+  .mobile-note { margin: -4px 0 14px; text-align: center; font-size: .82rem; color: var(--muted); }
+
+
+  /* ── 근간 말씀: 에스겔 3장과 '메길라' 의 뜻 ── */
+  .verse {
+    position: relative;
+    margin: 34px 0 0;
+    padding: 34px 30px 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(247, 243, 234, .92));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px -26px rgba(52, 52, 62, .45);
+    text-align: left;
+  }
+  .verse::before {
+    content: "\201C";
+    position: absolute; top: -6px; left: 18px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 5rem; line-height: 1; color: var(--gold-deep); opacity: .35;
+  }
+  .verse-ref {
+    display: inline-block; margin: 0 0 14px;
+    font-size: .78rem; letter-spacing: .14em; color: var(--gold-deep); font-weight: 600;
+  }
+  .verse blockquote {
+    margin: 0;
+    font-family: "Gowun Batang", serif;
+    font-size: 1.06rem; line-height: 1.95; color: var(--text);
+  }
+  .verse mark {
+    padding: 0 2px;
+    background: linear-gradient(180deg, transparent 58%, rgba(224, 169, 78, .75) 58%);
+    color: var(--brand); font-weight: 700;
+  }
+  /* 낱말 바로 뒤에 붙는 작은 히브리어 꼬리표 */
+  .verse .heb-tag {
+    display: inline-block; margin: 0 2px; padding: 0 7px;
+    border: 1px solid rgba(196, 142, 52, .5); border-radius: 999px;
+    font-family: "Noto Serif Hebrew", serif; font-weight: 500;
+    font-size: .8rem; line-height: 1.6; color: var(--gold-deep); vertical-align: 1px;
+  }
+
+  .meaning { margin: 30px 0 0; }
+  .meaning .word {
+    margin: 0;
+    font-family: "Gowun Batang", serif;
+    font-size: 1.5rem; color: var(--brand); letter-spacing: .04em;
+  }
+  .meaning .word .heb { font-family: "Noto Serif Hebrew", serif; font-weight: 500; color: var(--gold-deep); margin: 0 .25em; }
+  .meaning .word small { font-family: "Noto Sans KR", sans-serif; font-size: .8rem; color: var(--muted); letter-spacing: .06em; }
+  .meaning p { margin: 14px auto 0; max-width: 460px; color: var(--text); font-size: .98rem; }
+  .meaning p b { color: var(--brand); }
+
+  .pitch {
+    margin: 30px 0 0;
+    font-family: "Gowun Batang", serif;
+    font-size: 1.22rem; line-height: 1.7; color: var(--brand);
+  }
+
+  .features {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin: 26px 0 0; padding: 0; list-style: none;
+  }
+  .features li {
+    padding: 16px 10px 14px;
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid var(--line); border-radius: 14px;
+    font-size: .84rem; color: var(--muted); line-height: 1.5;
+  }
+  .features li b { display: block; margin-bottom: 4px; font-size: .95rem; color: var(--brand); }
+  .features svg { display: block; width: 28px; height: 28px; margin: 0 auto 10px; color: var(--gold-deep); }
+
+  /* 실제 앱 화면 — 로고 바로 아래, 본문 폭(560)보다 넓게 펼친다.
+     금빛 테두리(양옆 22px + 안쪽 선 6px) 안에서 멈춘다. 100vw 는 세로 스크롤바까지 쳐서 실제 여백은 스크롤바 반 폭만큼 좁다 */
+  :root { --wide-gutter: 48px; }
+  .shot {
+    width: min(1068px, calc(100vw - var(--wide-gutter) * 2));
+    margin: 36px 0 0 calc(50% - min(534px, 50vw - var(--wide-gutter)));
+  }
+  /* 다크 · 라이트 두 장을 한 칸에 겹쳐 부채꼴로 편다. 아래 가운데 먼 점을 축으로 서로 반대로 기울인다.
+     data-front 가 앞에 설 장을 정하고, 뒤의 장을 누르면 자리를 바꾼다 */
+  .shot-fan {
+    --fan-x: 5.5%; --fan-front: 2.2deg; --fan-back: -3.2deg;
+    display: grid; padding: 22px 0 6px;
+  }
+  .shot-frame {
+    grid-area: 1 / 1; justify-self: center; width: 89%;
+    border-radius: 14px; overflow: hidden;
+    background: #1b1b1f;
+    border: 1px solid rgba(196, 142, 52, .45);
+    box-shadow:
+      0 2px 4px rgba(35, 35, 43, .12),
+      0 28px 60px -24px rgba(35, 35, 43, .55),
+      0 50px 90px -50px rgba(196, 142, 52, .6);
+    transform-origin: 50% 160%;
+    transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .55s ease, box-shadow .55s ease;
+  }
+  .shot-frame.light { background: #fff; }
+  .shot-fan[data-front="dark"] .shot-frame.dark,
+  .shot-fan[data-front="light"] .shot-frame.light { z-index: 2; transform: translateX(var(--fan-x)) rotate(var(--fan-front)); }
+  .shot-fan[data-front="dark"] .shot-frame.light,
+  .shot-fan[data-front="light"] .shot-frame.dark {
+    z-index: 1; transform: translateX(calc(var(--fan-x) * -1)) rotate(var(--fan-back));
+    filter: saturate(.9) brightness(.97);
+    box-shadow: 0 2px 4px rgba(35, 35, 43, .1), 0 20px 44px -26px rgba(35, 35, 43, .45);
+  }
+  /* 뒤의 장은 눌러서 앞으로 부를 수 있다는 것을 살짝 들어 올려 알린다 */
+  .shot-fan[data-front="dark"] .shot-frame.light:hover,
+  .shot-fan[data-front="light"] .shot-frame.dark:hover { transform: translateX(calc(var(--fan-x) * -1.25)) rotate(calc(var(--fan-back) - .8deg)); filter: none; }
+  .shot-frame a { display: block; }
+  .shot-frame a:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: -4px; }
+  .shot-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 14px; background: #26262b; }
+  .shot-bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a4a52; }
+  .shot-bar span { margin-left: 8px; font-size: .74rem; color: #a8a29a; letter-spacing: .08em; }
+  .shot-frame.light .shot-bar { background: #ececef; }
+  .shot-frame.light .shot-bar i { background: #c9c9cf; }
+  .shot-frame.light .shot-bar span { color: #8d877f; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { margin-top: 18px; font-size: .86rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .shot-fan { --fan-x: 4%; --fan-front: 1.6deg; --fan-back: -2.4deg; padding-top: 14px; }
+    .shot-frame { width: 92%; border-radius: 10px; }
+    .shot-bar { height: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shot-frame { transition: none; }
+  }
+
+  /* ── 기능 둘러보기: 그림 + 설명 카드를 가로로 넘긴다. 폭은 실제 앱 화면과 같게 펼친다 ── */
+  .tour {
+    width: min(1068px, calc(100vw - var(--wide-gutter) * 2));
+    margin: 64px 0 0 calc(50% - min(534px, 50vw - var(--wide-gutter)));
+    text-align: left;
+  }
+  .tour-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
+  .tour-title { margin: 0; font-family: "Gowun Batang", serif; font-weight: 400; font-size: 1.4rem; color: var(--brand); letter-spacing: .04em; }
+  .tour-title small { display: block; margin-bottom: 2px; font-family: "Noto Sans KR", sans-serif; font-size: .74rem; font-weight: 600; letter-spacing: .16em; color: var(--gold-deep); }
+  .tour-nav { display: flex; gap: 8px; flex-shrink: 0; }
+  .tour-nav button {
+    width: 42px; height: 42px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, .85); border: 1px solid var(--line); color: var(--brand);
+    cursor: pointer; transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+  .tour-nav button:hover:not(:disabled) { background: #fff; border-color: var(--gold-deep); }
+  .tour-nav button:disabled { opacity: .35; cursor: default; }
+  .tour-nav button:focus-visible, .tour-dots button:focus-visible, .tour-track:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+  .tour-nav svg { width: 18px; height: 18px; }
+
+  .tour-track {
+    display: flex; gap: 18px;
+    margin: 0; padding: 4px 2px 26px; list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .tour-track::-webkit-scrollbar { display: none; }
+  .tour-card {
+    flex: 0 0 min(760px, 86%);
+    scroll-snap-align: start;
+    display: flex; flex-direction: column;
+    background: rgba(255, 255, 255, .9);
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 18px 40px -28px rgba(52, 52, 62, .5);
+  }
+  /* 그림마다 비율이 달라 같은 높이의 어두운 판 위에 가운데로 올린다 */
+  .tour-pic {
+    position: relative; margin: 0; aspect-ratio: 16 / 9;
+    background: #131316;
+    border-bottom: 1px solid rgba(196, 142, 52, .35);
+  }
+  .tour-pic img { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); object-fit: contain; }
+  .tour-text { padding: 22px 26px 26px; }
+  .tour-text .warn { color: var(--warn); }
+  .tour-step { font-size: .74rem; font-weight: 600; letter-spacing: .14em; color: var(--gold-deep); }
+  .tour-text h3 { margin: 6px 0 10px; font-family: "Gowun Batang", serif; font-weight: 400; font-size: 1.24rem; line-height: 1.45; color: var(--brand); }
+  .tour-text p { margin: 0 0 8px; font-size: .95rem; color: var(--text); }
+  .tour-text p:last-child { margin-bottom: 0; }
+  .tour-text .note { color: var(--muted); font-size: .86rem; }
+  .tour-text code {
+    padding: 1px 7px; border-radius: 6px;
+    background: var(--glow); border: 1px solid var(--line);
+    font-family: inherit; font-size: .9em; color: var(--brand);
+  }
+
+  .tour-dots { display: flex; justify-content: center; gap: 4px; margin: 0; }
+  .tour-dots button {
+    width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .tour-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: width .2s ease, background .2s ease; }
+  .tour-dots button[aria-current="true"]::before { width: 22px; background: var(--gold-deep); }
+
+  @media (max-width: 480px) {
+    .tour { margin-top: 48px; }
+    .tour-nav { display: none; }
+    .tour-card { flex-basis: 88%; }
+    .tour-pic img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); }
+    .tour-text { padding: 18px 18px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tour-track { scroll-behavior: auto; }
+  }
+
+  /* 설치할 때 뜨는 Windows 경고 안내 */
+  .install-note {
+    display: flex; gap: 12px; align-items: flex-start;
+    max-width: 420px; margin: 22px auto 0; padding: 14px 16px;
+    background: rgba(255, 255, 255, .78);
+    border: 1px dashed rgba(196, 142, 52, .6); border-radius: 14px;
+    text-align: left; font-size: .84rem; color: var(--muted); line-height: 1.6;
+  }
+  .install-note svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--gold-deep); }
+  .install-note b { color: var(--brand); }
+  .install-note kbd {
+    font-family: inherit; font-size: .8rem; padding: 1px 7px;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--brand); white-space: nowrap;
+  }
+  .install-note ol { margin: 8px 0 0; padding-left: 1.3em; }
+  .install-note li + li { margin-top: 4px; }
+  .install-note li::marker { color: var(--gold-deep); font-weight: 600; }
+  /* 드문 경우(백신 · 스마트 앱 컨트롤) — 본문 아래 작게. 둘째부터는 구분선 없이 붙인다 */
+  .install-sub + .install-sub { margin-top: 8px; padding-top: 0; border-top: 0; }
+  .install-sub {
+    display: block; margin-top: 10px; padding-top: 8px;
+    border-top: 1px dashed var(--line); font-size: .78rem;
+  }
+
+  .cta-lead { margin: 0 0 18px; font-size: .9rem; color: var(--muted); letter-spacing: .06em; }
+
+
+  /* 스마트 앱 컨트롤 안내 */
+  .guide {
+    max-width: 460px; margin: 18px auto 0; padding: 18px 20px 16px;
+    background: rgba(255, 255, 255, .85);
+    border: 1px solid var(--line); border-radius: 14px;
+    text-align: left; font-size: .86rem; color: var(--text); line-height: 1.65;
+  }
+  .guide[hidden] { display: none; }
+
+  .guide h2 { margin: 0 0 6px; font-family: "Gowun Batang", serif; font-size: 1.05rem; color: var(--brand); }
+  .guide b { color: var(--brand); }
+  .guide-lead { margin: 0 0 10px; color: var(--muted); }
+  .guide ol, .guide ul { margin: 0; padding-left: 1.3em; }
+  .guide li + li { margin-top: 6px; }
+  .guide-danger { margin: 0 0 12px; color: var(--warn); font-weight: 600; }
+  /* 꼭 거쳐야 하는 안내 — 제목 바로 아래 붉은 띠 */
+  .guide-must {
+    display: flex; align-items: center; gap: 10px;
+    margin: 8px 0 16px; padding: 14px 16px; border-radius: 10px;
+    background: var(--warn); color: #fff; font-size: 1.05rem; font-weight: 800; line-height: 1.45;
+    box-shadow: 0 4px 14px rgba(192, 57, 43, .35);
+  }
+  .guide-must::before {
+    content: "!"; flex: none; display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; color: var(--warn); font-size: 1.2rem; font-weight: 900;
+  }
+  .guide-must b { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .guide-sub { margin: 14px 0 6px; font-weight: 600; color: var(--brand); }
+  .guide li::marker { color: var(--gold-deep); font-weight: 600; }
+  .guide kbd {
+    font-family: inherit; font-size: .8rem; padding: 1px 7px;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--brand); white-space: nowrap;
+  }
+  .guide-tip { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .8rem; color: var(--muted); }
+  .guide-tip + .guide-tip { margin-top: 6px; padding-top: 0; border-top: 0; }
+  .guide code {
+    display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+    background: #25252c; color: var(--gold);
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem;
+    white-space: normal; overflow-wrap: anywhere; user-select: all;
+  }
+  /* 단추 이름 사슬(A → B → C)은 한 줄로 두되, 좁은 화면에서는 화살표 자리에서 꺾여 카드 밖으로 넘치지 않게 한다 */
+  .kbd-path { white-space: nowrap; }
+  @media (max-width: 640px) { .kbd-path { white-space: normal; } }
+
+  /* ── 넓은 화면: 두 단으로 펼쳐 가로 여백을 쓴다 ── */
+  @media (min-width: 1024px) {
+    main { max-width: 1180px; padding: 84px 56px; }
+    .row { display: grid; column-gap: 56px; text-align: left; }
+
+    /* 위: 말씀 카드 | 메길라의 뜻 */
+    .row-a { grid-template-columns: 1.15fr 1fr; align-items: center; margin-top: 46px; }
+    .row-a .verse { margin: 0; }
+    .meaning { margin: 0; }
+    .meaning p { margin-left: 0; max-width: none; }
+    .meaning .word { font-size: 1.9rem; }
+    .pitch { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+    .shot { width: 100%; margin: 44px 0 0; }
+
+    /* 아래: 기능 | 내려받기 */
+    .row-b { grid-template-columns: 1fr 1fr; align-items: center; margin-top: 70px; }
+    .row-b .features { grid-template-columns: 1fr; margin: 0; gap: 10px; }
+
+    .cta .ornament { display: none; }
+    .cta .btn { width: 100%; min-width: 0; }
+    .cta-lead { margin-bottom: 12px; }
+    .meta { justify-content: flex-start; gap: 6px; font-size: .8rem; }
+    .meta li { padding: 3px 10px; }
+    .install-note { max-width: none; margin: 18px 0 0; }
+    .guide { max-width: none; margin: 18px 0 0; }
+  }
+
+  /* 기능 카드가 한 줄씩 쌓일 때(휴대폰 · 넓은 화면 오른쪽 단)는 아이콘을 왼쪽에 둔 가로 줄로 */
+  @media (max-width: 480px), (min-width: 1024px) {
+    .features li {
+      display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; align-items: center;
+      padding: 14px 18px; text-align: left;
+    }
+    .features li svg { grid-row: span 2; margin: 0; }
+    .features li b { margin: 0; }
+    .features li br { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .verse { padding: 30px 20px 22px; }
+    .verse blockquote { font-size: 1rem; }
+    .features { grid-template-columns: 1fr; }
+    .pitch { font-size: 1.1rem; }
+    .logo { width: 112px; height: 112px; border-radius: 26px; }
+    h1 { font-size: 2.9rem; }
+    .btn { width: 100%; min-width: 0; }
+    :root { --wide-gutter: 22px; } /* 폰에서는 넓은 그림 여백을 줄인다 */
+    main { padding: 64px 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    .btn { transition: none; }
+  }
+
+  /* 게임 20개 이름표 */
+  .games { width: min(1068px, calc(100vw - var(--wide-gutter) * 2)); margin: 34px 0 0 calc(50% - min(534px, 50vw - var(--wide-gutter))); text-align: left; }
+  .games h3 { margin: 0 0 12px; font-family: "Gowun Batang", serif; font-weight: 400; font-size: 1.1rem; color: var(--brand); }
+  .games ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .games li { padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .78); font-size: .86rem; color: var(--text); }
+  .games li small { margin-left: 5px; font-size: .74rem; color: var(--gold-deep); font-weight: 600; }
+  @media (min-width: 1024px) { .games { width: 100%; margin-left: 0; } .tour { width: 100%; margin-left: 0; }
+    .row-b { align-items: start; } .row-b .features { position: sticky; top: 40px; }
+    .cta .mobile-note { margin: -6px 0 14px; text-align: left; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo rise d1"><img src="logo.png" alt="메길라 로고 — 두루마리로 그린 M" width="132" height="132"></div>
+  <h1 class="rise d2">MEGILLAH</h1>
+  <p class="tagline rise d2">말씀을 치고 외우는 앱</p>
+
+  <figure class="shot rise d2">
+    <div class="shot-fan" id="shot-fan" data-front="dark">
+      <div class="shot-frame light">
+        <a href="screenshot-light.jpg?v=1.0.0" target="_blank" rel="noopener"><img src="screenshot-light.jpg?v=1.0.0" alt="밝은 테마의 메길라 게임 목록" width="1800" height="873"></a>
+      </div>
+      <div class="shot-frame dark">
+        <a href="screenshot.jpg?v=1.0.0" target="_blank" rel="noopener"><img src="screenshot.jpg?v=1.0.0" alt="어두운 테마의 메길라 게임 목록" width="1800" height="873"></a>
+      </div>
+    </div>
+    <figcaption>실제 앱 화면 · 뒤의 화면을 누르면 앞으로 나옵니다</figcaption>
+  </figure>
+
+  <section class="row row-a rise d3" aria-label="메길라 이름의 뜻">
+    <figure class="verse">
+      <figcaption class="verse-ref">에스겔 3:1, 3 · 개역한글</figcaption>
+      <blockquote>
+        인자야 너는 받는 것을 먹으라 너는 이
+        <span style="white-space:nowrap"><mark>두루마리</mark><span class="heb-tag" lang="he">מְגִלָּה</span></span>를
+        <mark>먹고 가서</mark> 이스라엘 족속에게 고하라<br>
+        … 내가 먹으니 그것이 내 입에서 달기가 꿀 같더라
+      </blockquote>
+    </figure>
+
+    <div class="meaning">
+      <p class="word">메길라<span class="heb" lang="he">מְגִלָּה</span><small>MEGILLAH</small></p>
+      <p>히브리어로 <b>두루마리</b>라는 뜻입니다. 하나님은 에스겔에게 두루마리를 <b>먹으라</b> 하시고, 그 말씀을 가지고 <b>가서 전하라</b> 하셨습니다.</p>
+      <p>말씀을 한 글자씩 손으로 치고, 마음에 채우고, 외운 말씀으로 가서 말하는 것. 메길라는 그 세 걸음을 돕는 앱입니다.</p>
+      <p class="pitch">먹고, 채우고, 가서 말하고</p>
+    </div>
+  </section>
+
+  <section class="tour" id="tour" aria-roledescription="carousel" aria-labelledby="tour-title">
+    <div class="tour-head">
+      <h2 class="tour-title" id="tour-title">메길라 둘러보기</h2>
+      <div class="tour-nav">
+        <button type="button" id="tour-prev" aria-label="이전 기능">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" id="tour-next" aria-label="다음 기능">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <ul class="tour-track" id="tour-track" tabindex="0" aria-label="기능 카드 — 좌우로 넘겨 보세요">
+      <li class="tour-card" aria-roledescription="slide" aria-label="1 / 9">
+        <figure class="tour-pic"><img src="features/learn.jpg?v=1.0.0" alt="학습 화면 — 위에 욥기 19:26 본문, 아래에 앞부분까지 따라 친 글" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">학습</span>
+          <h3>보면서 한 구절씩 칩니다</h3>
+          <p>과정과 일차를 고르고 <b>학습 시작</b>을 누르면 구절이 하나씩 나옵니다. 그대로 따라 치고 Enter를 누르면 다음 구절로 넘어갑니다.</p>
+          <p>다 치면 틀린 구절만 모아 다시 칠 수 있습니다. 익숙해지면 <b>구절 가리기</b>로 본문을 감추고 외워서 쳐 보세요.</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="2 / 9">
+        <figure class="tour-pic"><img src="features/card.jpg?v=1.0.0" alt="줄임말 카드 — 요한복음 5:39 의 줄임말 성영상증과 풀이" width="1600" height="420" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">줄임말 카드</span>
+          <h3>긴 구절은 줄임말로</h3>
+          <p>요한복음 5:39는 <b>성영상증</b>. 성경 · 영생 · 상고 · 증거, 이렇게 짧은 말로 묶어 두면 순서를 놓치지 않습니다.</p>
+          <p>학습에서는 줄임말과 풀이, 기억 예화를 차례로 보고, 시험에서는 줄임말만 보고 원문을 채웁니다.</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="3 / 9">
+        <figure class="tour-pic"><img src="features/music.jpg?v=1.0.0" alt="암송음악 — 왼쪽에 노래 목록, 오른쪽에 요한복음 5:39 가사" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">암송음악</span>
+          <h3>노래로 듣는 암송 구절</h3>
+          <p>암송 구절로 만든 노래 144곡이 들어 있습니다. 곡을 고르면 가사를 보며 들을 수 있습니다.</p>
+          <p class="note">과정과 일차로 골라 들을 수 있습니다</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="4 / 9">
+        <figure class="tour-pic"><img src="features/game-sling.jpg?v=1.0.0" alt="물맷돌 게임 — 다윗과 골리앗이 마주 선 들판, 아래에 구절과 입력 칸" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">게임 · 물맷돌</span>
+          <h3>한 어절 칠 때마다 돌 하나</h3>
+          <p>외운 말씀의 다음 어절을 치면 다윗이 골리앗에게 돌을 던집니다. 골리앗이 다가오기 전에 구절을 끝까지 쳐야 합니다.</p>
+          <p>난이도는 다섯 단계입니다. 쉬움에서는 본문이 보이고, 올릴수록 외워서 쳐야 합니다.</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="5 / 9">
+        <figure class="tour-pic"><img src="features/game-sheep.jpg?v=1.0.0" alt="목자의 양떼 게임 — 밤 들판에 어절 이름표를 단 양들과 목자" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">게임 · 목자의 양떼</span>
+          <h3>어절 양을 차례대로 부르기</h3>
+          <p>들판에 흩어진 양마다 어절이 하나씩 적혀 있습니다. 해가 지기 전에 구절 순서대로 불러 우리에 들이세요.</p>
+          <p class="note">요한복음 10:27을 바탕으로 만든 게임입니다</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="6 / 9">
+        <figure class="tour-pic"><img src="features/game-ark.jpg?v=1.0.0" alt="노아의 방주 게임 — 비 오는 언덕의 동물들과 방주" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">게임 · 노아의 방주</span>
+          <h3>장절과 본문의 짝 찾기</h3>
+          <p>같은 짝인 장절과 본문을 찾아 물이 차오르기 전에 방주에 태웁니다. 장절이 자꾸 헷갈릴 때 좋습니다.</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="7 / 9">
+        <figure class="tour-pic"><img src="features/game-rahab.jpg?v=1.0.0" alt="라합의 지붕 게임 — 입체 무대에 서 있는 술래" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">게임 · 라합의 지붕</span>
+          <h3>말씀 숨바꼭질</h3>
+          <p>구절의 어절 하나하나가 사람이 되어 숨습니다. 술래는 걸어 다니며 찾아 구절을 완성하고, 숨는 쪽은 몸을 둘레 색으로 칠합니다.</p>
+          <p>혼자서도 할 수 있고, <b>같은 와이파이</b>에 있으면 20명까지 함께 합니다.</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="8 / 9">
+        <figure class="tour-pic"><img src="features/plow.jpg?v=1.0.0" alt="밭갈이 화면 — 왼쪽에 대본 목록, 오른쪽에 지금 말할 문장이 칠해진 대본" width="1600" height="804" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">밭갈이</span>
+          <h3>소리 내어 말하는 연습</h3>
+          <p>대본을 고르고 <b>시작</b>을 누른 뒤 말하면, 지금 말하는 자리를 대본에서 따라옵니다.</p>
+          <p><b>대본 안 보고 하기</b>를 켜면 대본을 감추고, 마친 뒤 빠뜨린 문장을 보여 줍니다.</p>
+          <p class="note">마이크가 필요합니다</p>
+        </div>
+      </li>
+      <li class="tour-card" aria-roledescription="slide" aria-label="9 / 9">
+        <figure class="tour-pic"><img src="features/exam.jpg?v=1.0.0" alt="모의고사 시작 화면 — 과정과 시험 요일을 고르는 칸" width="1260" height="910" loading="lazy"></figure>
+        <div class="tour-text">
+          <span class="tour-step">모의고사</span>
+          <h3>시험처럼 풀고 바로 채점</h3>
+          <p>실제 시험과 같은 문항 수, 범위, 시간으로 풀어 봅니다. 제출하면 바로 채점합니다.</p>
+          <p>자주 틀리는 구절만 모아 푸는 <b>약점 집중 연습</b>과, 지난 점수를 보는 <b>내 기록·분석</b>도 있습니다.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="tour-dots" id="tour-dots" aria-label="카드 고르기"></div>
+  </section>
+
+  <section class="games" aria-labelledby="games-title">
+    <h3 id="games-title">게임은 모두 스무 가지입니다</h3>
+    <ul><li>빈칸 폭격전</li><li>말씀 순서 챌린지</li><li>짝꿍 카드 대작전</li><li>말씀 미로 대탈출</li><li>징검다리</li><li>성벽 쌓기</li><li>노아의 방주</li><li>물맷돌</li><li>말씀 줄다리기<small>2명</small></li><li>밤길 등불</li><li>이어달리기<small>2명</small></li><li>목자의 양떼</li><li>열기구 여행</li><li>말씀 기차</li><li>찢어진 그물 깁기</li><li>씨앗 정원</li><li>말씀 낙하</li><li>번개 기억</li><li>봉인된 두루마리</li><li>라합의 지붕<small>2~20명</small></li></ul>
+  </section>
+
+  <section class="row row-b rise d4" aria-label="기능과 내려받기">
+    <ul class="features">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><path d="M7 10h.01M10.3 10h.01M13.6 10h.01M17 10h.01M8 14h8"/></svg>
+        <b>암송 144구절</b>과정과 일차별로 <br>나눠 담았습니다
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.5 3a2.4 2.4 0 0 1-4.3 1L14.7 15H9.3l-1.5 1.5a2.4 2.4 0 0 1-4.3-1L3 12.5A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3M16 11.5h.01"/></svg>
+        <b>게임 20가지</b>혼자서도 <br>같은 와이파이에서 함께도
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h14v17H5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <b>모의고사</b>시험처럼 풀고 <br>바로 채점
+      </li>
+    </ul>
+
+    <div class="cta">
+    <div class="ornament" aria-hidden="true"><span></span></div>
+    <p class="cta-lead">내려받기</p>
+    <p class="mobile-note">지금은 Windows용만 있습니다.</p>
+
+    <div class="panel" id="panel-win">
+      <a id="dl" class="btn" href="https://github.com/antcraft159/dl-7c3f/releases/latest/download/Megillah-win-Setup.exe" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span id="dl-label">최신판 확인 중…</span>
+      </a>
+      <ul id="meta" class="meta"><li class="plain">Windows 10 · 11</li></ul>
+
+      <div class="install-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="M12 8.5v4.5"/><circle cx="12" cy="16" r=".6" fill="currentColor"/></svg>
+        <div>
+          메길라는 개인이 만들어 무료로 나누는 앱이라, 해마다 비용이 드는 <b>Microsoft 인증(코드 서명)</b>을 받지 않았습니다.
+          그래서 처음 설치할 때 경고가 뜹니다. 앱에는 문제가 없으니 이렇게 허락해 주세요.
+          <ol>
+            <li>
+              내려받을 때 브라우저가 막으면 — Chrome은 <kbd>유지</kbd>,
+              Edge는 <kbd>⋯</kbd> → <kbd>유지</kbd> → <kbd>자세히 표시</kbd> → <kbd>그래도 유지</kbd>
+            </li>
+            <li>
+              설치할 때 <b>‘Windows의 PC 보호’</b> 창이 뜨면
+              <span class="kbd-path"><kbd>추가 정보</kbd> → <kbd>실행</kbd></span>
+            </li>
+          </ol>
+          <span class="install-sub">
+            <b>백신</b>(V3 · 알약 등)이 설치 파일을 지우거나 막으면, 백신의 격리 목록에서 메길라 파일을
+            <kbd>복원</kbd>하고 <kbd>예외</kbd>로 둔 뒤 다시 설치해 주세요.
+          </span>
+          <span class="install-sub">
+            <b>‘스마트 앱 컨트롤’</b>이 막았다고 나오면 위 단추가 없습니다. 아래 안내를 봐 주세요.
+          </span>
+        </div>
+      </div>
+
+      <!-- 스마트 앱 컨트롤이 켜진 PC 에선 서명 없는 앱을 '실행' 단추 없이 막는다 -->
+      <section class="guide" aria-labelledby="sac-guide-title">
+        <h2 id="sac-guide-title">메길라가 실행되지 않을 때 (스마트 앱 컨트롤)</h2>
+        <p class="guide-must"><span><b>처음 설치 시 꼭 읽고 따라 해 주세요!</b> 이 과정을 거치지 않으면 메길라가 실행되지 않을 수 있습니다.</span></p>
+        <p class="guide-lead">
+          <b>스마트 앱 컨트롤</b>은 Windows 11에 들어 있는 보안 기능으로,
+          이름이 알려지지 않았거나 서명이 없는 앱을 실행 전에 미리 막습니다.
+        </p>
+        <p class="guide-danger">
+          메길라는 개인이 만든 무료 앱이라 서명이 없어서, 이 기능이 켜져 있으면 실행되지 않습니다.
+        </p>
+        <p class="guide-sub">꺼도 괜찮을까요?</p>
+        <ul>
+          <li>꺼도 바이러스에 걸리거나 컴퓨터가 느려지지 않습니다.</li>
+          <li>Windows 백신(Defender)과 방화벽은 그대로 켜져 있어 PC를 계속 지켜 줍니다.</li>
+          <li>실제로 대부분의 Windows PC는 이 기능이 꺼진 상태로 쓰이고 있습니다.</li>
+          <li>다만 한 번 끄면 PC에 따라 다시 켜기 어려울 수 있습니다.</li>
+          <li>끈 뒤에도 출처가 불분명한 파일은 열지 않는 것이 좋습니다.</li>
+        </ul>
+        <p class="guide-sub">끌지 말지는 사용자 선택입니다.</p>
+        <p class="guide-lead">위 내용을 읽어 보시고 직접 판단해 주세요. 끄지 않으면 이 PC에서는 메길라를 사용할 수 없습니다.</p>
+        <p class="guide-sub">끄는 방법</p>
+        <ol>
+          <li>시작 단추를 누르고 <kbd>설정</kbd>을 엽니다.</li>
+          <li><kbd>개인 정보 및 보안</kbd>으로 들어가 <kbd>Windows 보안</kbd>을 누릅니다.</li>
+          <li><kbd>앱 및 브라우저 컨트롤</kbd>을 누릅니다.</li>
+          <li><kbd>스마트 앱 컨트롤 설정</kbd>을 누릅니다.</li>
+          <li><kbd>끄기</kbd>를 고릅니다.</li>
+        </ol>
+        <p class="guide-tip">시작 메뉴 검색창에 <b>“스마트 앱 컨트롤”</b>을 입력하면 바로 들어갈 수도 있습니다.</p>
+        <p class="guide-tip">
+          끈 다음 메길라를 다시 실행하세요. 파란색 <b>‘Windows의 PC 보호’</b> 창이 뜨면
+          <span class="kbd-path"><kbd>추가 정보</kbd> → <kbd>실행</kbd></span>을 누르면 됩니다.
+        </p>
+      </section>
+    </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+// 기능 둘러보기 — 화살표 · 점으로 넘기고, 손으로 밀어 넘겨도 지금 카드를 따라간다
+(function () {
+  var track = document.getElementById("tour-track");
+  if (!track) return;
+  var cards = Array.prototype.slice.call(track.children);
+  var prev = document.getElementById("tour-prev");
+  var next = document.getElementById("tour-next");
+  var dotsBox = document.getElementById("tour-dots");
+  var current = -1;
+
+  var dots = cards.map(function (card, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", (i + 1) + "번째 카드 — " + card.querySelector("h3").textContent);
+    b.addEventListener("click", function () { go(i); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft });
+  }
+
+  // 왼쪽 끝에 가장 가까운 카드가 지금 카드. 맨 끝까지 밀었으면 마지막 카드로 본다
+  function sync() {
+    var x = track.scrollLeft, best = 0;
+    if (x + track.clientWidth >= track.scrollWidth - 4) {
+      best = cards.length - 1;
+    } else {
+      cards.forEach(function (c, i) {
+        var d = Math.abs(c.offsetLeft - cards[0].offsetLeft - x);
+        if (d < Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - x)) best = i;
+      });
+    }
+    if (best === current) return;
+    current = best;
+    dots.forEach(function (d, i) { d.setAttribute("aria-current", i === best ? "true" : "false"); });
+    prev.disabled = best === 0;
+    next.disabled = best === cards.length - 1;
+  }
+
+  prev.addEventListener("click", function () { go(current - 1); });
+  next.addEventListener("click", function () { go(current + 1); });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+  });
+
+  var pending = false;
+  track.addEventListener("scroll", function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; sync(); });
+  }, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
+})();
+
+// 내려받기 단추를 설치 파일이 있는 가장 새 릴리스에 잇는다
+(function () {
+  var REPO = "antcraft159/dl-7c3f";
+  var FILE = "Megillah-win-Setup.exe";
+  var dl = document.getElementById("dl"), label = document.getElementById("dl-label"), meta = document.getElementById("meta");
+
+  function chips(items) {
+    meta.innerHTML = "";
+    items.forEach(function (it) {
+      var li = document.createElement("li");
+      li.textContent = it.text;
+      if (it.cls) li.className = it.cls;
+      meta.appendChild(li);
+    });
+  }
+
+  function fill(list) {
+    var latest = list && list.find(function (r) {
+      return !r.draft && r.assets.some(function (a) { return a.name === FILE; });
+    });
+    dl.removeAttribute("aria-disabled");
+    label.textContent = "Windows용 내려받기";
+    // 목록을 못 읽었다(API 한도 등). 최신 정식 릴리스의 파일로 곧장 잇는다 — 판 번호 · 크기만 못 보인다
+    if (!latest) {
+      dl.href = "https://github.com/" + REPO + "/releases/latest/download/" + FILE;
+      chips([{ text: "Windows 10 · 11", cls: "plain" }]);
+      return;
+    }
+    var asset = latest.assets.find(function (a) { return a.name === FILE; });
+    var d = new Date(latest.published_at);
+    dl.href = asset.browser_download_url;
+    chips([
+      { text: "v" + latest.tag_name.replace(/^v/i, ""), cls: "ver" },
+      { text: d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일" },
+      { text: (asset.size / 1048576).toFixed(0) + "MB" },
+      { text: "Windows 10 · 11" }
+    ]);
+  }
+
+  if (/Android|iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+    document.querySelector(".mobile-note").textContent = "메길라는 Windows 컴퓨터용입니다. Windows PC에서 이 페이지를 열어 받아 주세요.";
+  }
+
+  // releases/latest 는 prerelease 를 건너뛰므로 목록에서 직접 고른다
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(fill)
+    .catch(function () { fill(null); });
+})();
+
+// 앱 화면 부채꼴: 뒤의 장을 누르면 앞으로 부르고, 앞의 장은 그림 원본을 연다
+(function () {
+  var fan = document.getElementById("shot-fan");
+  if (!fan) return;
+  fan.addEventListener("click", function (e) {
+    var frame = e.target.closest(".shot-frame");
+    if (!frame) return;
+    var theme = frame.classList.contains("light") ? "light" : "dark";
+    if (fan.dataset.front === theme) return;
+    e.preventDefault();
+    fan.dataset.front = theme;
+  });
+})();
+</script>
+</body>
+</html>
