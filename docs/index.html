@@ -509,9 +509,48 @@
   @media (min-width: 1024px) { .games { width: 100%; margin-left: 0; } .tour { width: 100%; margin-left: 0; }
     .row-b { align-items: start; } .row-b .features { position: sticky; top: 40px; }
     .cta .mobile-note { margin: -6px 0 14px; text-align: left; } }
+  /* scroll-bg: 페이지 전체가 로고처럼 두 말이 사이에 펼쳐진 두루마리다. 말이는 화면에 붙어 있고 글만 움직인다 */
+  :root {
+    --bg: #f6f1e5; --muted: #63626c; --line: #ddd5c4;
+    --roll: 12px; --roll-gap: 0px; --rod: 20px; --shade: 30px;
+    /* 넓은 화면에서는 말이가 글에서 너무 멀어지지 않게 종이 폭을 묶는다 */
+    --edge: max(var(--roll-gap), calc(50vw - 700px));
+  }
+  body { background: var(--brand); }
+  .scroll-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--brand); }
+  .scroll-bg .paper {
+    position: absolute; top: 0; bottom: 0;
+    left: calc(var(--edge) + var(--roll) / 2); right: calc(var(--edge) + var(--roll) / 2);
+    background:
+      linear-gradient(90deg, rgba(84, 62, 24, .26), rgba(84, 62, 24, .07) calc(var(--shade) * .35), transparent var(--shade),
+        transparent calc(100% - var(--shade)), rgba(84, 62, 24, .07) calc(100% - var(--shade) * .35), rgba(84, 62, 24, .26)),
+      radial-gradient(640px 460px at 50% 30%, rgba(240, 214, 160, .5), transparent 72%),
+      var(--bg);
+  }
+  .scroll-bg .roll { position: absolute; top: 0; bottom: 0; width: var(--roll); }
+  .scroll-bg .roll.l { left: var(--edge); }
+  .scroll-bg .roll.r { right: var(--edge); }
+  /* 말이 위아래로 나온 금색 막대. 뒤에는 로고 바탕색이 보인다 */
+  .scroll-bg .roll::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(closest-side, #f6d596, #dba447 88%, #c48e34 96%, transparent) 50% 6px / calc(var(--roll) * .66) calc(var(--roll) * .46) no-repeat,
+      radial-gradient(closest-side, #f6d596, #dba447 88%, #c48e34 96%, transparent) 50% calc(100% - 6px) / calc(var(--roll) * .66) calc(var(--roll) * .46) no-repeat,
+      linear-gradient(90deg, #b57c22, #f0c778 45%, #a86f1b) 50% 50% / calc(var(--roll) * .3) calc(100% - 20px) no-repeat,
+      var(--brand);
+  }
+  .scroll-bg .roll::after {
+    content: ""; position: absolute; left: 0; right: 0; top: var(--rod); bottom: var(--rod);
+    border-radius: calc(var(--roll) * .2);
+    background: linear-gradient(90deg, #cfc4ab 0%, #f4eee0 22%, #fffdf7 44%, #f1e9d7 68%, #bfb194 100%);
+    box-shadow: 0 0 14px rgba(35, 35, 43, .34);
+  }
+  @media (min-width: 641px) { :root { --roll: 24px; --roll-gap: 4px; --rod: 30px; --shade: 56px; } }
+  @media (min-width: 1024px) { :root { --roll: 46px; --roll-gap: 16px; --rod: 50px; --shade: 96px; --wide-gutter: 100px; } main { max-width: 1268px; padding: 84px 100px; } }
 </style>
 </head>
 <body>
+<div class="scroll-bg" aria-hidden="true"><div class="paper"></div><div class="roll l"></div><div class="roll r"></div></div>
 <main>
   <div class="logo rise d1"><img src="logo.png" alt="메길라 로고 — 두루마리로 그린 M" width="132" height="132"></div>
   <h1 class="rise d2">MEGILLAH</h1>
