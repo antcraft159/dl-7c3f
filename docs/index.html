@@ -496,6 +496,11 @@
     .btn { transition: none; }
   }
 
+  /* 말씀 카드의 절 */
+  .verse blockquote p { margin: 0; }
+  .verse blockquote p + p { margin-top: 6px; }
+  .verse sup { margin-right: 5px; font-family: inherit; font-size: .68em; line-height: 0; color: var(--gold-deep); font-weight: 700; }
+
   /* 게임 20개 이름표 */
   .games { width: min(1068px, calc(100vw - var(--wide-gutter) * 2)); margin: 34px 0 0 calc(50% - min(534px, 50vw - var(--wide-gutter))); text-align: left; }
   .games h3 { margin: 0 0 12px; font-family: "Gowun Batang", serif; font-weight: 400; font-size: 1.1rem; color: var(--brand); }
@@ -528,12 +533,14 @@
 
   <section class="row row-a rise d3" aria-label="메길라 이름의 뜻">
     <figure class="verse">
-      <figcaption class="verse-ref">에스겔 3:1, 3 · 개역한글</figcaption>
+      <figcaption class="verse-ref">에스겔 3:1-4 · 개역한글</figcaption>
       <blockquote>
-        인자야 너는 받는 것을 먹으라 너는 이
+        <p><sup>1</sup>그가 또 내게 이르시되 인자야! 너는 받는 것을 먹으라 너는 이
         <span style="white-space:nowrap"><mark>두루마리</mark><span class="heb-tag" lang="he">מְגִלָּה</span></span>를
-        <mark>먹고 가서</mark> 이스라엘 족속에게 고하라<br>
-        … 내가 먹으니 그것이 내 입에서 달기가 꿀 같더라
+        <mark>먹고 가서</mark> 이스라엘 족속에게 고하라 하시기로</p>
+        <p><sup>2</sup>내가 입을 벌리니 그가 그 두루마리를 내게 먹이시며</p>
+        <p><sup>3</sup>내게 이르시되 인자야! 내가 네게 주는 이 두루마리로 네 배에 넣으며 네 창자에 <mark>채우라</mark> 하시기에 내가 먹으니 그것이 내 입에서 달기가 꿀 같더라</p>
+        <p><sup>4</sup>그가 또 내게 이르시되 인자야! 이스라엘 족속에게 가서 내 말로 그들에게 고하라</p>
       </blockquote>
     </figure>
 
