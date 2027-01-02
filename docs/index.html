@@ -547,6 +547,26 @@
   }
   @media (min-width: 641px) { :root { --roll: 24px; --roll-gap: 4px; --rod: 30px; --shade: 56px; } }
   @media (min-width: 1024px) { :root { --roll: 46px; --roll-gap: 16px; --rod: 50px; --shade: 96px; --wide-gutter: 100px; } main { max-width: 1268px; padding: 84px 100px; } }
+  /* 첫 화면: 말려 있던 두루마리가 가운데서 좌우로 펼쳐지고, 드러난 종이 위에만 글이 보인다.
+     말이 · 종이 · 글이 같은 시간표로 움직여야 가장자리가 맞는다. 끝나면 아무 효과도 남지 않는다 */
+  :root { --open: 1.7s cubic-bezier(.6, 0, .2, 1) .35s backwards; --fat: 2.4; }
+  @media (min-width: 641px) { :root { --fat: 2; } }
+  @media (min-width: 1024px) { :root { --fat: 1.6; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-bg .paper { animation: open-paper var(--open); }
+    .scroll-bg .roll.l { animation: open-left var(--open); }
+    .scroll-bg .roll.r { animation: open-right var(--open); }
+    main { animation: open-text var(--open); }
+    .d1 { animation-delay: .75s; } .d2 { animation-delay: .95s; } .d3 { animation-delay: 1.15s; } .d4 { animation-delay: 1.3s; }
+  }
+  /* 말려 있을 때는 말이가 굵고(--fat 배), 풀릴수록 가늘어진다 */
+  @keyframes open-left { from { left: calc(50% - var(--roll) * (var(--fat) + 1) / 2); transform: scaleX(var(--fat)); } }
+  @keyframes open-right { from { right: calc(50% - var(--roll) * (var(--fat) + 1) / 2); transform: scaleX(var(--fat)); } }
+  @keyframes open-paper { from { clip-path: inset(0 50%); } to { clip-path: inset(0 0); } }
+  @keyframes open-text {
+    from { clip-path: inset(0 50%); }
+    to { clip-path: inset(0 calc(50% - (50vw - var(--edge) - var(--roll)))); }
+  }
 </style>
 </head>
 <body>
